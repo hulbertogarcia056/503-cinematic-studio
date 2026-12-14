@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>503 CINEMATIC STUDIO — Grandes historias, un universo sin límites</title>
+  <meta name="description" content="503 CINEMATIC STUDIO: plataforma de cine independiente en español latinoamericano. Explorá nuestras colecciones de Dramas Familiares, Acción y Aventura, Ciencia Ficción y Documentales.">
+  <meta name="theme-color" content="#050507">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="503 CINEMATIC STUDIO">
+  <meta property="og:description" content="Grandes historias, un universo sin límites. Plataforma oficial de cine y colecciones originales.">
+  <meta property="og:image" content="assets/img/logo-503.jpg">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Navegación superior -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-lockup" id="brand-home-link" aria-label="503 CINEMATIC STUDIO — Inicio">
+        <span class="brand-emblem-frame">
+          <img src="assets/img/logo-503.jpg" alt="Logotipo dorado de 503 CINEMATIC STUDIO" class="brand-emblem" width="44" height="44">
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-title">503 CINEMATIC STUDIO</span>
+          <span class="brand-sub">Plataforma de Cine</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Colecciones principales">
+        <a href="#dramas-familiares" class="header-nav-link" data-jump="dramas-familiares">Dramas Familiares</a>
+        <a href="#accion-y-aventura" class="header-nav-link" data-jump="accion-y-aventura">Acción y Aventura</a>
+        <a href="#ciencia-ficcion" class="header-nav-link" data-jump="ciencia-ficcion">Ciencia Ficción</a>
+        <a href="#documentales" class="header-nav-link" data-jump="documentales">Documentales</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-gold" id="open-add-movie-btn" aria-haspopup="dialog" aria-controls="add-movie-modal">
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Agregar película</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero cinematográfico -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/img/hero-bg.jpg" alt="" class="hero-backdrop-img" fetchpriority="high">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-brand-stage">
+          <div class="hero-logo-box">
+            <img src="assets/img/logo-503.jpg" alt="Emblema dorado 503 CINEMATIC STUDIO" class="hero-logo" width="148" height="148">
+          </div>
+          <h1 id="hero-heading" class="hero-title">503 CINEMATIC STUDIO</h1>
+          <p class="hero-slogan">Grandes historias, un universo sin límites</p>
+          <p class="hero-lead">
+            Cine de autor, emociones intensas y mundos inolvidables en español latinoamericano. Explorá nuestras colecciones curadas y disfrutá cada estreno al instante.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://www.dailymotion.com/user/503CinemaStudios" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg" id="hero-watch-channel-btn">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M6.3 4.2a1 1 0 0 1 1.5-.86l8.8 5.8a1 1 0 0 1 0 1.72l-8.8 5.8A1 1 0 0 1 6.3 15.8V4.2Z"/>
+              </svg>
+              <span>Ver ahora en Dailymotion</span>
+            </a>
+            <button type="button" class="btn btn-outline btn-lg" id="hero-add-movie-btn">
+              <span>+ Agregar película</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de filtros y buscador -->
+    <section class="catalog-controls-section" aria-label="Filtrar y buscar películas">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="collection-tabs" role="tablist" aria-label="Filtrar por colección" id="collection-tabs">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-filter="todas" id="tab-todas">
+              Todas <span class="tab-count" id="count-todas">12</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="dramas-familiares" id="tab-dramas-familiares">
+              Dramas Familiares <span class="tab-count" id="count-dramas-familiares">3</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="accion-y-aventura" id="tab-accion-y-aventura">
+              Acción y Aventura <span class="tab-count" id="count-accion-y-aventura">3</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="ciencia-ficcion" id="tab-ciencia-ficcion">
+              Ciencia Ficción <span class="tab-count" id="count-ciencia-ficcion">3</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="documentales" id="tab-documentales">
+              Documentales <span class="tab-count" id="count-documentales">3</span>
+            </button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="movie-search-input" class="search-input" placeholder="Buscar película o sinopsis…" aria-label="Buscar película por título, director o sinopsis" autocomplete="off">
+            <button type="button" class="search-clear" id="search-clear-btn" aria-label="Limpiar búsqueda" hidden>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo dinámico por colecciones -->
+    <div class="container catalog-container" id="catalog-root" aria-live="polite">
+      <!-- Renderizado desde app.js -->
+    </div>
+  </main>
+
+  <!-- Pie de página editorial -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/logo-503.jpg" alt="503 CINEMATIC STUDIO" class="footer-logo" width="40" height="40">
+        <div>
+          <p class="footer-title">503 CINEMATIC STUDIO</p>
+          <p class="footer-tagline">Grandes historias, un universo sin límites</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <a href="https://www.dailymotion.com/user/503CinemaStudios" target="_blank" rel="noopener noreferrer" class="footer-channel-link">
+          Canal oficial en Dailymotion
+        </a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <p class="footer-copy">© <span id="footer-year">2026</span> 503 Cinematic Studio. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra inferior fija de plataformas -->
+  <nav class="bottom-bar" aria-label="Plataformas oficiales de 503 Cinematic Studio" id="bottom-platform-bar">
+    <div class="container bottom-bar-inner">
+      <span class="bottom-bar-label">Nuestras plataformas</span>
+      <ul class="platform-list">
+        <li>
+          <a href="https://www.patreon.com/" target="_blank" rel="noopener noreferrer" class="platform-link" id="link-patreon">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="14.5" cy="9.5" r="5.5"/>
+              <rect x="4" y="4" width="3.5" height="16" rx="1"/>
+            </svg>
+            <span>Patreon</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://rumble.com/" target="_blank" rel="noopener noreferrer" class="platform-link" id="link-rumble">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.2 4.6c1.9-1.1 5.6-1.1 9.5 1.1 3.7 2.1 5.3 4.8 5.3 6.3 0 1.5-1.6 4.2-5.3 6.3-3.9 2.2-7.6 2.2-9.5 1.1-1.7-1-2.2-3.5-2.2-7.4s.5-6.4 2.2-7.4Zm4.3 4.6v5.6c0 .7.8 1.2 1.4.8l4.7-2.8c.6-.4.6-1.2 0-1.6l-4.7-2.8c-.6-.4-1.4.1-1.4.8Z"/>
+            </svg>
+            <span>Rumble</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.cinelyai.com/" target="_blank" rel="noopener noreferrer" class="platform-link" id="link-cinely">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+              <path d="M7 5v14M17 5v14M3 9.5h4M17 9.5h4M3 14.5h4M17 14.5h4" stroke-linecap="round"/>
+              <path d="M10.5 9.6l4 2.4-4 2.4V9.6Z" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Cinely</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://vimeo.com/" target="_blank" rel="noopener noreferrer" class="platform-link" id="link-vimeo">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.4 7.4c-.1 2.2-1.7 5.2-4.7 9-3.1 4-5.8 6-8 6-1.4 0-2.5-1.3-3.4-3.8-.6-2.2-1.2-4.4-1.9-6.6-.7-2.5-1.4-3.8-2.2-3.8-.2 0-.8.4-1.8 1.1L-.7 7.9C.4 7 1.5 6 2.5 5.1c1.5-1.3 2.6-2 3.3-2.1 1.7-.2 2.8 1 3.2 3.6.4 2.8.8 4.6 1 5.3.5 2.4 1.1 3.6 1.8 3.6.5 0 1.3-.8 2.4-2.5 1.1-1.6 1.7-2.9 1.8-3.8.2-1.5-.4-2.2-1.8-2.2-.6 0-1.3.1-2 .4 1.3-4.3 3.9-6.4 7.6-6.2 2.8.1 4.1 1.9 3.6 5.2Z" transform="translate(1 1) scale(0.92)"/>
+            </svg>
+            <span>Vimeo</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Modal: + Agregar película -->
+  <div class="modal-backdrop" id="add-movie-modal" role="dialog" aria-modal="true" aria-labelledby="add-movie-modal-title" hidden>
+    <div class="modal-panel modal-panel-form">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Catálogo de estudio</p>
+          <h2 id="add-movie-modal-title" class="modal-title">Agregar nueva película</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-add-modal-btn" aria-label="Cerrar ventana">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="add-movie-form" class="movie-form" novalidate>
+        <div class="form-layout">
+          <div class="form-fields">
+            <div class="field-group">
+              <label for="movie-title-input" class="field-label">Título de la película <span class="required-mark">*</span></label>
+              <input type="text" id="movie-title-input" name="title" class="field-input" placeholder="Ej.: El eco de los volcanes" maxlength="90" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="movie-collection-select" class="field-label">Colección <span class="required-mark">*</span></label>
+                <select id="movie-collection-select" name="collection" class="field-input field-select" required>
+                  <option value="dramas-familiares">Dramas Familiares</option>
+                  <option value="accion-y-aventura">Acción y Aventura</option>
+                  <option value="ciencia-ficcion">Ciencia Ficción</option>
+                  <option value="documentales">Documentales</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="movie-year-input" class="field-label">Año</label>
+                <input type="number" id="movie-year-input" name="year" class="field-input" value="2026" min="1920" max="2035">
+              </div>
+              <div class="field-group">
+                <label for="movie-duration-input" class="field-label">Duración</label>
+                <input type="text" id="movie-duration-input" name="duration" class="field-input" placeholder="1 h 48 min" value="1 h 45 min" maxlength="24">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="movie-director-input" class="field-label">Dirección / Realización</label>
+              <input type="text" id="movie-director-input" name="director" class="field-input" placeholder="503 Cinematic Studio" maxlength="70">
+            </div>
+
+            <div class="field-group">
+              <label for="movie-synopsis-input" class="field-label">Sinopsis</label>
+              <textarea id="movie-synopsis-input" name="synopsis" class="field-input field-textarea" rows="3" placeholder="Contá brevemente de qué trata esta historia…" maxlength="320"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="movie-watch-url-input" class="field-label">Enlace «Ver ahora»</label>
+              <input type="url" id="movie-watch-url-input" name="watchUrl" class="field-input" value="https://www.dailymotion.com/user/503CinemaStudios" placeholder="https://www.dailymotion.com/user/503CinemaStudios">
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Portada de la película</span>
+              <div class="poster-input-row">
+                <label class="file-upload-btn" for="movie-poster-file">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 13V4m0 0L6.5 7.5M10 4l3.5 3.5M4 14.5v1a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span id="file-upload-label">Subir imagen</span>
+                  <input type="file" id="movie-poster-file" accept="image/*" hidden>
+                </label>
+                <input type="url" id="movie-poster-url-input" name="posterUrl" class="field-input" placeholder="O pegá la URL de una portada (https://…)">
+              </div>
+              <p class="field-hint">Si no cargás una portada, se generará automáticamente un póster dorado oficial del estudio.</p>
+            </div>
+
+            <p class="form-error" id="add-movie-error" role="alert" hidden></p>
+          </div>
+
+          <aside class="poster-preview-col" aria-label="Vista previa de la portada">
+            <p class="preview-caption">Vista previa</p>
+            <div class="poster-preview-card">
+              <img id="poster-preview-img" src="assets/img/logo-503.jpg" alt="Vista previa de la portada" class="poster-preview-img">
+              <div class="poster-preview-overlay">
+                <span class="preview-collection" id="preview-collection">Dramas Familiares</span>
+                <strong class="preview-title" id="preview-title">Tu próxima historia</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancel-add-modal-btn">Cancelar</button>
+          <button type="submit" class="btn btn-gold" id="submit-add-movie-btn">Guardar en el catálogo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Detalle de película -->
+  <div class="modal-backdrop" id="detail-movie-modal" role="dialog" aria-modal="true" aria-labelledby="detail-movie-title" hidden>
+    <div class="modal-panel modal-panel-detail">
+      <button type="button" class="modal-close-btn detail-close-btn" id="close-detail-modal-btn" aria-label="Cerrar detalles">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="detail-layout">
+        <div class="detail-poster-wrap">
+          <img id="detail-poster-img" src="" alt="" class="detail-poster-img">
+        </div>
+        <div class="detail-body">
+          <p class="detail-collection" id="detail-collection"></p>
+          <h2 id="detail-movie-title" class="detail-title"></h2>
+          <p class="detail-meta" id="detail-meta"></p>
+          <p class="detail-synopsis" id="detail-synopsis"></p>
+          <p class="detail-director" id="detail-director"></p>
+          <div class="detail-actions">
+            <a id="detail-watch-link" href="https://www.dailymotion.com/user/503CinemaStudios" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M6.3 4.2a1 1 0 0 1 1.5-.86l8.8 5.8a1 1 0 0 1 0 1.72l-8.8 5.8A1 1 0 0 1 6.3 15.8V4.2Z"/>
+              </svg>
+              <span>Ver ahora</span>
+            </a>
+            <button type="button" class="btn btn-danger-ghost" id="detail-delete-btn" hidden>
+              Eliminar del catálogo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="app-toast" hidden></div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
